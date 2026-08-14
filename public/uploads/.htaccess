@@ -1,0 +1,14 @@
+# Uploaded resumes must never be executable, regardless of extension spoofing.
+php_flag engine off
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php\d|pl|py|jsp|asp|aspx|sh|cgi|exe)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php\d|pl|py|jsp|asp|aspx|sh|cgi|exe)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,13 @@
+# Portable local dev stack (PHP + MySQL binaries, ~1.6GB) — never commit
+.tools/
+
+# User-uploaded resumes may contain personal data — never commit the files themselves
+public/uploads/resumes/*
+!public/uploads/resumes/.gitkeep
+
+# Logs
+*.log
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
